@@ -13,7 +13,7 @@ public class GoalManager
     {
         _goals = new List<Goal>();
     }
-    public void AddGoal(Goal goal)
+    private void AddGoal(Goal goal)
     {
         _goals.Add(goal);
     }
@@ -70,7 +70,7 @@ public class GoalManager
         }
     }
 
-    protected void ShowSpinnner(int seconds = 10)
+    private void ShowSpinnner(int seconds = 10)
     {
         DateTime startTime =DateTime.Now;
         DateTime endTime = startTime.AddSeconds(seconds);
@@ -95,7 +95,7 @@ public class GoalManager
         }
     }
 
-    protected void DotAnimation(int seconds = 5)
+    private void DotAnimation(int seconds = 5)
     {
         DateTime startTime =DateTime.Now;
         DateTime endTime = startTime.AddSeconds(seconds);
@@ -123,12 +123,12 @@ public class GoalManager
         }
     }
 
-    public void DisplayPlayerInfo()
+    private void DisplayPlayerInfo()
     {
         Console.WriteLine($"Total score is {_score}");
     }
 
-    public void ListGoalName()
+    private void ListGoalName()
     {
         foreach(Goal goal in _goals)
         {
@@ -136,7 +136,7 @@ public class GoalManager
         }
     }
 
-    public void ListGoalDetails()
+    private void ListGoalDetails()
     {
         Console.Clear();
         int number = 1;
@@ -159,7 +159,7 @@ public class GoalManager
         Console.Write("Press enter to continue");
         Console.ReadLine();
     }
-    public void CreateGoal()
+    private void CreateGoal()
     {
 
         while(true)
@@ -246,7 +246,7 @@ public class GoalManager
         
     }
 
-    public void RecordEvent()
+    private void RecordEvent()
     {
         Console.Clear();
         int number = 1;
@@ -302,7 +302,7 @@ public class GoalManager
         
     }
 
-    public void SaveToFile(string filename)
+    private void SaveToFile(string filename)
     { 
        using (StreamWriter outputFile = new StreamWriter(filename))
         {
@@ -317,7 +317,7 @@ public class GoalManager
         ShowSpinnner();
     }
 
-    public  void ReadFromFile(string filename)
+    private  void ReadFromFile(string filename)
     {
 
        _goals.Clear();
@@ -395,7 +395,7 @@ public class GoalManager
         ShowSpinnner(); Console.WriteLine();
     }
 
-    public void SaveFile(ref string currentfilename)
+    private void SaveFile(ref string currentfilename)
     {
         string filename = "";
 
@@ -413,7 +413,7 @@ public class GoalManager
         }
         SaveToFile(filename);
     }
-    public void Load(ref string currentfilename )
+    private void Load(ref string currentfilename )
     {
         while (string.IsNullOrWhiteSpace(currentfilename) || !File.Exists(currentfilename)) // while the filename is empty or don't exit loop
         {
@@ -427,7 +427,7 @@ public class GoalManager
         ReadFromFile(currentfilename);
     }
 
-    public void DeleteGoal()
+    private void DeleteGoal()
     {
         
         Console.Clear();
@@ -461,7 +461,7 @@ public class GoalManager
         SaveToFile(currentfilename);
     }
 
-    public void DisplayGoalStatistics()
+    private void DisplayGoalStatistics()
     {
         Console.Clear();
         int totalGoals = _goals.Count;
