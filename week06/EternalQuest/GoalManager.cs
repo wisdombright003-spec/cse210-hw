@@ -289,8 +289,9 @@ public class GoalManager
                 {
                     // Award points for SimpleGoal and EternalGoal 
                     _score += _goals[goalNumber].GetPoint(); // award other goal
-                    break;
+                    
                 } 
+                break;
             }
             
             else
